@@ -2,7 +2,7 @@
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes to main that touch the site folder (or this workflow)
+  # Runs on pushes to main that touch the site folder or this workflow
   push:
     branches: ["main"]
     paths:
