@@ -1,0 +1,21 @@
+# Temporary, shows which GitHub machines this account can get
+name: Runner check
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/runner.check.yml"
+
+permissions: {}
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-22.04, ubuntu-24.04-arm, ubuntu-slim, macos-latest, windows-latest]
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 2
+    steps:
+      - run: echo hello
